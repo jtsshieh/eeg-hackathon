@@ -1,0 +1,247 @@
+/*
+ * DiveSensor — phone-mounted dive monitor HUD.
+ *
+ * Layout: a 5-cell grid that reads like a real dive computer. The DEPTH
+ * tile in the centre is the dominant readout; the four surrounding tiles
+ * (GAS, AIR TIME, NDL, DIVE TIME) are sized large and uniform.
+ *
+ *   ┌──────────┬──────────────────┬──────────┐
+ *   │ GAS      │                  │ NDL      │
+ *   ├──────────┤      DEPTH       ├──────────┤
+ *   │ AIR TIME │                  │ DIVE TIME│
+ *   └──────────┴──────────────────┴──────────┘
+ */
+
+:root {
+  --bg: #02060b;
+  --panel: rgba(10, 18, 28, 0.92);
+  --panel-strong: rgba(8, 16, 24, 0.97);
+  --edge: rgba(255, 181, 71, 0.20);
+  --edge-strong: rgba(255, 181, 71, 0.55);
+  --ink: #eaf2fa;
+  --ink-dim: #6f8194;
+  --accent: #ffb547;
+  --accent-strong: #ffd27a;
+  --cyan: #5fc8ea;
+  --warn: #ff8a3c;
+  --bad: #ff4d5c;
+  --good: #5bd6a8;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  width: 100%;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 181, 71, 0.08), transparent 55%),
+    radial-gradient(circle at 88% 88%, rgba(91, 214, 168, 0.04), transparent 50%),
+    var(--bg);
+  color: var(--ink);
+  font-family: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.hud {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: max(10px, env(safe-area-inset-top))  max(10px, env(safe-area-inset-right))
+          max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  gap: 10px;
+}
+
+/* ---------- Top banner row ---------- */
+.hud__banner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.status-banner {
+  flex: 1;
+  font-size: clamp(16px, 4.2vh, 24px);
+  letter-spacing: 0.30em;
+  color: var(--accent-strong);
+  border: 1px solid var(--edge);
+  padding: 8px 18px;
+  border-radius: 10px;
+  background: rgba(255, 181, 71, 0.06);
+  text-align: center;
+  text-transform: uppercase;
+}
+.status-banner.warn {
+  color: var(--warn);
+  border-color: var(--warn);
+  background: rgba(255, 138, 60, 0.12);
+}
+.status-banner.bad {
+  color: var(--bad);
+  border-color: var(--bad);
+  background: rgba(255, 77, 92, 0.18);
+  animation: flash 0.7s infinite;
+}
+@keyframes flash {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+
+.conn {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+  white-space: nowrap;
+}
+.conn.up { color: var(--good); }
+.conn.down { color: var(--bad); }
+
+/* ---------- Main 3×2 grid (with DEPTH spanning rows in the centre) ---------- */
+.hud__grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.7fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    "gas  depth  ndl"
+    "air  depth  time";
+  gap: 10px;
+  min-height: 0;
+}
+
+.tile {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 0;
+  min-width: 0;
+}
+
+#o2-tile      { grid-area: gas; }
+#airtime-tile { grid-area: air; }
+#ndl-tile     { grid-area: ndl; }
+#depth-tile   { grid-area: depth; }
+.hud__grid > section:last-child { grid-area: time; }
+
+.tile__label {
+  font-size: 11px;
+  letter-spacing: 0.30em;
+  color: var(--ink-dim);
+}
+
+.tile__value {
+  font-weight: 700;
+  color: var(--accent-strong);
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Big readout in the four side tiles — clamp scales with viewport so a 5"
+ * phone in landscape still gets a readable 50–60px digit. */
+.tile__value--big {
+  font-size: clamp(40px, 11.5vh, 86px);
+}
+
+.tile__sub {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+}
+
+/* O2 progress bar */
+.bar {
+  margin-top: 8px;
+  height: 8px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.bar__fill {
+  height: 100%;
+  width: 50%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  transition: width 200ms linear, background 200ms linear;
+}
+
+/* Threat colors */
+.tile.low  .tile__value { color: var(--bad);  }
+.tile.low  .bar__fill   { background: linear-gradient(90deg, var(--bad), #ff8080); }
+.tile.warn .tile__value { color: var(--warn); }
+.tile.warn .bar__fill   { background: linear-gradient(90deg, var(--warn), var(--accent-strong)); }
+.tile.low { border-color: var(--bad); animation: flash 0.9s infinite; }
+.tile.warn { border-color: var(--warn); }
+
+/* ---------- Centre DEPTH tile (the dominant read) ---------- */
+.tile--center {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--panel-strong);
+  border: 1px solid var(--edge-strong);
+  box-shadow:
+    inset 0 0 30px rgba(255, 181, 71, 0.06),
+    0 4px 24px rgba(0, 0, 0, 0.5);
+}
+
+.depth-readout {
+  font-size: clamp(96px, 28vh, 220px);
+  font-weight: 800;
+  color: var(--cyan);
+  line-height: 0.92;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  text-shadow: 0 0 24px rgba(95, 200, 234, 0.35);
+}
+.tile--center.warn .depth-readout { color: var(--warn); text-shadow: 0 0 24px rgba(255, 138, 60, 0.45); }
+.tile--center.bad  .depth-readout { color: var(--bad);  text-shadow: 0 0 24px rgba(255, 77, 92, 0.55); }
+
+.depth-unit {
+  font-size: clamp(20px, 5vh, 36px);
+  font-weight: 600;
+  color: var(--ink-dim);
+  letter-spacing: 0.30em;
+  margin-top: 4px;
+}
+
+.depth-max {
+  margin-top: 12px;
+  font-size: clamp(13px, 2.4vh, 18px);
+  letter-spacing: 0.20em;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+}
+.depth-max__arrow {
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+/* ---------- Portrait fallback ---------- */
+@media (max-aspect-ratio: 3/4) {
+  .hud__grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1.4fr 1fr 1fr;
+    grid-template-areas:
+      "depth depth"
+      "gas   ndl"
+      "air   time";
+  }
+  .depth-readout { font-size: clamp(80px, 22vh, 160px); }
+}

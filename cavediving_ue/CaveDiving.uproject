@@ -1,0 +1,29 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.7",
+	"Category": "Cave Diving",
+	"Description": "First-person cave diving game driven by dual Arduino IMU controllers.",
+	"Modules": [
+		{
+			"Name": "CaveDiving",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [
+				"Engine",
+				"CoreUObject",
+				"WebSockets",
+				"Json",
+				"Niagara",
+				"ProceduralMeshComponent"
+			]
+		}
+	],
+	"Plugins": [
+		{ "Name": "WebSocketNetworking", "Enabled": true },
+		{ "Name": "ProceduralMeshComponent", "Enabled": true },
+		{ "Name": "Niagara", "Enabled": true },
+		{ "Name": "EnhancedInput", "Enabled": true },
+		{ "Name": "PythonScriptPlugin", "Enabled": true },
+		{ "Name": "EditorScriptingUtilities", "Enabled": true }
+	]
+}

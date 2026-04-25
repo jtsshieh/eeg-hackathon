@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DiveSensor // Pairing</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="pairing.css" />
+</head>
+<body class="pair-page">
+  <header>
+    <h1>DIVESENSOR // PAIRING</h1>
+    <div class="header__right">
+      <a href="/status" target="_blank" class="btn-link">/status (raw)</a>
+      <button id="link-companion" type="button" class="btn-link">Link companion</button>
+      <div id="status" class="status status--unknown">
+        <span class="status__dot"></span>
+        <span id="status-text">connecting&hellip;</span>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="pair-dialog" class="pair-dialog">
+    <form method="dialog" class="pair-dialog__inner">
+      <h2>PAIR COMPANION</h2>
+      <p class="hint">
+        Scan with the DiveSensor companion app. The phone must be on the same Wi-Fi as this machine.
+      </p>
+      <img id="pair-qr" alt="pairing QR code" />
+      <code id="pair-url" class="pair-url">&mdash;</code>
+      <dl class="meta">
+        <dt>Connected phones</dt><dd id="companion-count">0</dd>
+      </dl>
+
+      <h3>Test triggers</h3>
+      <div class="trigger-row">
+        <button type="button" data-trigger="haptic-tap">Haptic tap</button>
+        <button type="button" data-trigger="haptic-warn">Haptic warn</button>
+        <button type="button" data-trigger="haptic-critical">Haptic critical</button>
+        <button type="button" data-trigger="haptic-alarm">Haptic alarm</button>
+      </div>
+      <div class="trigger-row">
+        <button type="button" data-trigger="audio-alarm">Alarm sound</button>
+        <button type="button" data-trigger="audio-stop">Stop audio</button>
+      </div>
+      <div class="trigger-row">
+        <button type="button" data-trigger="vitals-healthy">Healthy vitals</button>
+        <button type="button" data-trigger="vitals-critical">Critical vitals</button>
+      </div>
+
+      <menu class="pair-dialog__close">
+        <button value="close">Close</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <main class="pair-grid">
+    <section class="hand-card" data-hand="left">
+      <div class="hand-card__head">
+        <h2>LEFT HAND</h2>
+        <div class="hand-card__pill" data-pill>scanning</div>
+      </div>
+      <dl class="hand-card__meta">
+        <dt>Expected name</dt><dd>DiveSensor-01</dd>
+        <dt>Attached</dt><dd data-field="attached">—</dd>
+        <dt>Sample rate</dt><dd data-field="rate">— Hz</dd>
+        <dt>Last packet</dt><dd data-field="last">—</dd>
+        <dt>Calibration</dt><dd data-field="calib">uncalibrated</dd>
+      </dl>
+      <div class="calib-row">
+        <button type="button" class="calib-btn" data-action="calibrate">Calibrate (hold still)</button>
+        <div class="calib-bar"><div class="calib-bar__fill" data-field="calib-fill"></div></div>
+      </div>
+      <div class="hand-card__viz">
+        <canvas data-canvas width="240" height="240"></canvas>
+      </div>
+      <div class="hand-card__rows">
+        <div class="row">
+          <span class="row__label">ACCEL g</span>
+          <span class="row__val" data-field="ax">0.00</span>
+          <span class="row__val" data-field="ay">0.00</span>
+          <span class="row__val" data-field="az">0.00</span>
+        </div>
+        <div class="row">
+          <span class="row__label">GYRO °/s</span>
+          <span class="row__val" data-field="gx">0.0</span>
+          <span class="row__val" data-field="gy">0.0</span>
+          <span class="row__val" data-field="gz">0.0</span>
+        </div>
+        <div class="row">
+          <span class="row__label">YAW PITCH ROLL</span>
+          <span class="row__val" data-field="yaw">0°</span>
+          <span class="row__val" data-field="pitch">0°</span>
+          <span class="row__val" data-field="roll">0°</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="hand-card" data-hand="right">
+      <div class="hand-card__head">
+        <h2>RIGHT HAND</h2>
+        <div class="hand-card__pill" data-pill>scanning</div>
+      </div>
+      <dl class="hand-card__meta">
+        <dt>Expected name</dt><dd>DiveSensor-02</dd>
+        <dt>Attached</dt><dd data-field="attached">—</dd>
+        <dt>Sample rate</dt><dd data-field="rate">— Hz</dd>
+        <dt>Last packet</dt><dd data-field="last">—</dd>
+        <dt>Calibration</dt><dd data-field="calib">uncalibrated</dd>
+      </dl>
+      <div class="calib-row">
+        <button type="button" class="calib-btn" data-action="calibrate">Calibrate (hold still)</button>
+        <div class="calib-bar"><div class="calib-bar__fill" data-field="calib-fill"></div></div>
+      </div>
+      <div class="hand-card__viz">
+        <canvas data-canvas width="240" height="240"></canvas>
+      </div>
+      <div class="hand-card__rows">
+        <div class="row">
+          <span class="row__label">ACCEL g</span>
+          <span class="row__val" data-field="ax">0.00</span>
+          <span class="row__val" data-field="ay">0.00</span>
+          <span class="row__val" data-field="az">0.00</span>
+        </div>
+        <div class="row">
+          <span class="row__label">GYRO °/s</span>
+          <span class="row__val" data-field="gx">0.0</span>
+          <span class="row__val" data-field="gy">0.0</span>
+          <span class="row__val" data-field="gz">0.0</span>
+        </div>
+        <div class="row">
+          <span class="row__label">YAW PITCH ROLL</span>
+          <span class="row__val" data-field="yaw">0°</span>
+          <span class="row__val" data-field="pitch">0°</span>
+          <span class="row__val" data-field="roll">0°</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="record-panel">
+    <h2>Swim-stroke recording</h2>
+    <p class="hint">Records every IMU sample (both hands) to a CSV so the
+       breaststroke-detection logic can be tuned against real motion.
+       Press <b>Start</b>, perform the swim, press <b>Stop</b>, then
+       <b>Download CSV</b>.</p>
+    <div class="record-controls">
+      <button id="rec-start" type="button">● Start recording</button>
+      <button id="rec-stop"  type="button" disabled>■ Stop</button>
+      <a id="rec-download" href="/record/csv" download class="btn-link">Download CSV</a>
+      <span id="rec-status" class="record-status">idle</span>
+    </div>
+  </section>
+
+  <section class="seen-panel">
+    <h2>BLE devices seen by the bridge</h2>
+    <p class="hint">All advertising peripherals — confirms whether the Arduinos are broadcasting at all.
+       Names that match <code>DiveSensor-01</code> / <code>DiveSensor-02</code> get bound automatically.</p>
+    <table class="seen-table">
+      <thead>
+        <tr><th>Name</th><th>RSSI</th><th>Services</th><th>Last seen</th><th>Hand</th></tr>
+      </thead>
+      <tbody id="seen-tbody"></tbody>
+    </table>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

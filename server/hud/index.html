@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>DiveSensor HUD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="hud">
+    <!-- Top bar: alarm-style label, full width when active -->
+    <div class="hud__banner-row">
+      <div class="status-banner" id="label">LINK</div>
+      <div class="conn" id="conn">disconnected</div>
+    </div>
+
+    <main class="hud__grid">
+      <!-- LEFT COLUMN -->
+      <section class="tile tile--o2" id="o2-tile">
+        <div class="tile__label">GAS</div>
+        <div class="tile__value tile__value--big" id="o2">--</div>
+        <div class="tile__sub">remaining</div>
+        <div class="bar"><div class="bar__fill" id="o2-bar"></div></div>
+      </section>
+
+      <section class="tile" id="airtime-tile">
+        <div class="tile__label">AIR TIME</div>
+        <div class="tile__value tile__value--big" id="airtime">--:--</div>
+        <div class="tile__sub">at current rate</div>
+      </section>
+
+      <!-- CENTER (the dominant read) -->
+      <section class="tile tile--center" id="depth-tile">
+        <div class="tile__label">DEPTH</div>
+        <div class="depth-readout" id="depth">--</div>
+        <div class="depth-unit">m</div>
+        <div class="depth-max"><span class="depth-max__arrow">▼</span> <span id="depth-max">--</span> m max</div>
+      </section>
+
+      <!-- RIGHT COLUMN -->
+      <section class="tile" id="ndl-tile">
+        <div class="tile__label">NDL</div>
+        <div class="tile__value tile__value--big" id="ndl">∞</div>
+        <div class="tile__sub">no-deco min</div>
+      </section>
+
+      <section class="tile">
+        <div class="tile__label">DIVE TIME</div>
+        <div class="tile__value tile__value--big" id="time">--:--</div>
+        <div class="tile__sub">elapsed</div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

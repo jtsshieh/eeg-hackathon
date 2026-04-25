@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/jtsshieh/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/**)",
+      "Bash(/usr/bin/pgrep -q oahd)",
+      "Read(//Users/jtsshieh/Library/Arduino15/packages/arduino/hardware/samd/**)",
+      "Bash(export PATH=\"$HOME/.nvm/versions/node/v24.15.0/bin:$PATH\")",
+      "Bash(npm install *)"
+    ]
+  }
+}

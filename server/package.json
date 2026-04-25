@@ -1,0 +1,16 @@
+{
+  "name": "dive-imu-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BLE -> WebSocket bridge for the Arduino Nano 33 IoT IMU node.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@abandonware/noble": "^1.9.2-25",
+    "express": "^4.19.2",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  }
+}
